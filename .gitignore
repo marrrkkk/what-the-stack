@@ -1,0 +1,13 @@
+node_modules/
+dist/
+npm-debug.log*
+.junie/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+coverage/
+.DS_Store
+Thumbs.db

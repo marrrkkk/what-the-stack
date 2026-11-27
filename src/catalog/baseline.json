@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "0.1.0",
+  "publishedAt": "2026-11-27",
+  "technologies": [
+    {
+      "id": "nextjs",
+      "displayName": "Next.js",
+      "category": "framework",
+      "rules": [
+        {
+          "id": "nextjs-static-assets",
+          "signalKind": "script-resource",
+          "signalKey": "src",
+          "operator": "contains",
+          "pattern": "/_next/static/",
+          "strength": "moderate"
+        }
+      ],
+      "versionRules": [],
+      "relationships": [{ "kind": "implies", "targetId": "react" }],
+      "sources": [
+        {
+          "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/assetPrefix",
+          "checkedAt": "2026-11-27",
+          "claim": "The documented build asset path uses /_next/ and can be prefixed by configuration."
+        }
+      ]
+    },
+    {
+      "id": "nuxt",
+      "displayName": "Nuxt",
+      "category": "framework",
+      "rules": [
+        {
+          "id": "nuxt-root-id",
+          "signalKind": "document-marker",
+          "signalKey": "root-id",
+          "operator": "equals",
+          "pattern": "__nuxt",
+          "strength": "moderate"
+        }
+      ],
+      "versionRules": [],
+      "relationships": [],
+      "sources": [
+        {
+          "url": "https://nuxt.com/docs/3.x/api/nuxt-config",
+          "checkedAt": "2026-11-27",
+          "claim": "The Nuxt configuration documents the app root ID setting; output can be customized."
+        }
+      ]
+    },
+    {
+      "id": "react",
+      "displayName": "React",
+      "category": "library",
+      "rules": [],
+      "versionRules": [],
+      "relationships": [],
+      "sources": [
+        {
+          "url": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+          "checkedAt": "2026-11-27",
+          "claim": "Next.js documents using React APIs; React is inferred only from a matched Next.js rule."
+        }
+      ]
+    },
+    {
+      "id": "sveltekit",
+      "displayName": "SvelteKit",
+      "category": "framework",
+      "rules": [
+        {
+          "id": "sveltekit-preload-marker",
+          "signalKind": "document-marker",
+          "signalKey": "body:data-sveltekit-preload-data",
+          "operator": "exists",
+          "strength": "moderate"
+        }
+      ],
+      "versionRules": [],
+      "relationships": [],
+      "sources": [
+        {
+          "url": "https://svelte.dev/docs/kit/link-options",
+          "checkedAt": "2026-11-27",
+          "claim": "SvelteKit documents data-sveltekit-preload-data as a link option that may be set on a parent element."
+        }
+      ]
+    },
+    {
+      "id": "vue",
+      "displayName": "Vue",
+      "category": "framework",
+      "rules": [
+        {
+          "id": "vue-app-marker",
+          "signalKind": "document-marker",
+          "signalKey": "attribute:data-v-app",
+          "operator": "exists",
+          "strength": "moderate"
+        }
+      ],
+      "versionRules": [],
+      "relationships": [],
+      "sources": [
+        {
+          "url": "https://v3-migration.vuejs.org/breaking-changes/mount-changes",
+          "checkedAt": "2026-11-27",
+          "claim": "Vue 3 mount examples add data-v-app to the app container; the marker can be copied or removed."
+        }
+      ]
+    },
+    {
+      "id": "wordpress",
+      "displayName": "WordPress",
+      "category": "cms",
+      "rules": [
+        {
+          "id": "wordpress-generator-meta",
+          "signalKind": "meta",
+          "signalKey": "name:generator",
+          "operator": "prefix",
+          "pattern": "wordpress ",
+          "strength": "moderate"
+        }
+      ],
+      "versionRules": [
+        {
+          "id": "wordpress-generator-version",
+          "signalKind": "meta",
+          "signalKey": "name:generator",
+          "prefix": "wordpress "
+        }
+      ],
+      "relationships": [],
+      "sources": [
+        {
+          "url": "https://developer.wordpress.org/reference/functions/wp_generator/",
+          "checkedAt": "2026-11-27",
+          "claim": "WordPress documents a generator output function; sites can filter or omit generated metadata."
+        }
+      ]
+    }
+  ]
+}

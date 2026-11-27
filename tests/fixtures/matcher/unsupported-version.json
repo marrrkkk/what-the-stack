@@ -1,0 +1,11 @@
+{
+  "snapshot": {
+    "schemaVersion": 1,
+    "completeness": "complete",
+    "signals": [{ "kind": "meta", "key": "name:generator", "value": "WordPress nightly" }]
+  },
+  "expected": [{ "technologyId": "wordpress", "kind": "direct", "certainty": "supported" }],
+  "expectedEvidence": [
+    { "technologyId": "wordpress", "ruleId": "wordpress-generator-meta", "observation": "direct", "signalKind": "meta", "signalKey": "name:generator", "indicator": "WordPress nightly" }
+  ]
+}

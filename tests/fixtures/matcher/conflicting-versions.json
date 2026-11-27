@@ -1,0 +1,17 @@
+{
+  "snapshot": {
+    "schemaVersion": 1,
+    "completeness": "complete",
+    "signals": [
+      { "kind": "meta", "key": "name:generator", "value": "WordPress 6.7.1" },
+      { "kind": "meta", "key": "name:generator", "value": "WordPress 6.8.0" }
+    ]
+  },
+  "expected": [{ "technologyId": "wordpress", "kind": "direct", "certainty": "uncertain", "uncertaintyReasons": ["conflicting-versions"] }],
+  "expectedEvidence": [
+    { "technologyId": "wordpress", "ruleId": "wordpress-generator-meta", "observation": "direct", "signalKind": "meta", "signalKey": "name:generator", "indicator": "WordPress 6.7.1" },
+    { "technologyId": "wordpress", "ruleId": "wordpress-generator-version", "observation": "direct", "signalKind": "meta", "signalKey": "name:generator", "indicator": "WordPress 6.7.1" },
+    { "technologyId": "wordpress", "ruleId": "wordpress-generator-meta", "observation": "direct", "signalKind": "meta", "signalKey": "name:generator", "indicator": "WordPress 6.8.0" },
+    { "technologyId": "wordpress", "ruleId": "wordpress-generator-version", "observation": "direct", "signalKind": "meta", "signalKey": "name:generator", "indicator": "WordPress 6.8.0" }
+  ]
+}

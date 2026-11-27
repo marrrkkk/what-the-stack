@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Signal / Stack</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="panel">
+      <header class="masthead">
+        <div class="mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" role="presentation">
+            <path d="M4 8.5h24M4 15.5h24M4 22.5h24" />
+            <path class="trace" d="M9 8.5v7h7v7h7" />
+            <circle cx="9" cy="8.5" r="1.7" />
+            <circle class="trace-dot" cx="23" cy="22.5" r="1.7" />
+          </svg>
+        </div>
+        <div>
+          <p class="eyebrow">PAGE INSPECTION / LOCAL</p>
+          <h1>Signal <span>/</span> Stack</h1>
+        </div>
+        <span class="edition">FIELD<br>NOTE 01</span>
+      </header>
+
+      <section class="intro" aria-labelledby="intro-title">
+        <p class="overline">FIELD REPORT / ACTIVE TAB</p>
+        <h2 id="intro-title">Read the clues.<br>Keep the context.</h2>
+        <p id="scan-scope" class="intro-copy">One scan, only when you ask. Signals and matching stay in this browser.</p>
+      </section>
+
+      <button id="scan-button" class="scan-button" type="button" aria-label="Scan the active tab" aria-describedby="scan-scope" disabled>
+        <span>Scan this tab</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5" /></svg>
+      </button>
+
+      <p id="scan-status" class="scan-status" role="status" aria-live="polite" aria-atomic="true">Preparing the local scan control…</p>
+
+      <section id="results-panel" class="results-panel" aria-labelledby="results-heading" hidden>
+        <header class="results-header">
+          <div>
+            <p class="overline">LOCAL CATALOG / EXPLAINABLE MATCHES</p>
+            <h2 id="results-heading">Results</h2>
+          </div>
+          <span class="results-index" aria-hidden="true">S/S · 01</span>
+        </header>
+        <div id="results-content" class="results-content"></div>
+      </section>
+
+      <footer class="footnote">
+        <span class="local-dot" aria-hidden="true"></span>
+        <p>Clues, not proof of backend technology or a complete stack.</p>
+        <span class="footer-mark" aria-hidden="true">S/S</span>
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

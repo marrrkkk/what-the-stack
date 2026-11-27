@@ -1,0 +1,19 @@
+{
+  "name": "signal-stack",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test",
+    "smoke:chrome": "npm run build && node scripts/chrome-smoke.mjs",
+    "check:docs": "node scripts/check-doc-links.mjs",
+    "check": "npm run typecheck && npm test && npm run check:docs"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.0"
+  }
+}

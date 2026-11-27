@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Signal / Stack",
+  "version": "0.1.0",
+  "description": "Inspect browser-visible technology clues on the active tab, on demand.",
+  "permissions": ["activeTab", "scripting"],
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Inspect this tab",
+    "default_popup": "popup.html"
+  }
+}

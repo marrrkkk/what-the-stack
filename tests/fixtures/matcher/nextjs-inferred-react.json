@@ -1,0 +1,15 @@
+{
+  "snapshot": {
+    "schemaVersion": 1,
+    "completeness": "complete",
+    "signals": [{ "kind": "script-resource", "key": "src", "value": "cdn.example.test/_next/static/chunks/app.js" }]
+  },
+  "expected": [
+    { "technologyId": "nextjs", "kind": "direct", "certainty": "supported" },
+    { "technologyId": "react", "kind": "inferred", "certainty": "supported", "via": ["nextjs"] }
+  ],
+  "expectedEvidence": [
+    { "technologyId": "nextjs", "ruleId": "nextjs-static-assets", "observation": "direct", "signalKind": "script-resource", "signalKey": "src", "indicator": "cdn.example.test/_next/static/chunks/app.js" },
+    { "technologyId": "react", "ruleId": "nextjs-static-assets", "observation": "inferred", "signalKind": "script-resource", "signalKey": "src", "indicator": "cdn.example.test/_next/static/chunks/app.js", "viaTechnologyIds": ["nextjs"] }
+  ]
+}

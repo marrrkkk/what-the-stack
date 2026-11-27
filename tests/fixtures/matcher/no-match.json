@@ -1,0 +1,9 @@
+{
+  "snapshot": {
+    "schemaVersion": 1,
+    "completeness": "complete",
+    "signals": [{ "kind": "script-resource", "key": "src", "value": "assets.example.test/app.bundle.js" }]
+  },
+  "expected": [],
+  "expectedEvidence": []
+}
