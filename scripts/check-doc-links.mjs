@@ -2,7 +2,6 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 
 const documents = [
-  ".junie/plans/design-chrome-tech-profiler.md",
   "README.md",
   "docs/README.md",
   "docs/WORK_TRACKER.md",
