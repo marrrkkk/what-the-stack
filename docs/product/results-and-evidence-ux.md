@@ -28,12 +28,12 @@ The product may group and sort results for legibility, but ordering must not imp
 
 ## Interaction states
 
-- **Before scan:** explain that inspection is user-triggered and local.
+- **Before scan:** explain that inspection is user-triggered and local; disclose the independent signed-catalog request and its cadence without implying page data is included.
 - **Scanning:** communicate progress without blocking the browser or implying a fixed completion time.
 - **Results:** group matches by category and make evidence/uncertainty available alongside each item.
 - **No matches:** state that no supported signals matched; avoid claims that the site uses no technologies.
 - **Unsupported/restricted page or injection failure:** explain that the current tab could not be inspected and provide a safe next action (for example, try a normal web page).
-- **Catalog unavailable:** continue using the last valid catalog and disclose staleness only if the product can establish it reliably.
+- **Catalog unavailable:** continue using the last valid catalog and disclose staleness only if the product can establish it reliably. Current update failures remain non-blocking and do not expose raw network errors in the popup.
 
 ## Privacy and evidence display
 

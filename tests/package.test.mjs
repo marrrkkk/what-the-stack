@@ -6,8 +6,8 @@ test("build emits a loadable MV3 shell with only the planned permissions", () =>
   const manifest = JSON.parse(readFileSync("dist/manifest.json", "utf8"));
 
   assert.equal(manifest.manifest_version, 3);
-  assert.deepEqual(manifest.permissions, ["activeTab", "scripting"]);
-  assert.equal(manifest.host_permissions, undefined);
+  assert.deepEqual(manifest.permissions, ["activeTab", "scripting", "storage", "alarms"]);
+  assert.deepEqual(manifest.host_permissions, ["https://marrrkkk.github.io/what-the-stack/*"]);
   assert.equal(manifest.optional_permissions, undefined);
   assert.deepEqual(manifest.background, { service_worker: "service-worker.js", type: "module" });
   assert.equal(manifest.action.default_popup, "popup.html");
@@ -29,6 +29,19 @@ test("packaged collector has no network or persistent-storage APIs", () => {
   assert.doesNotMatch(collector, /chrome\.storage/);
 });
 
+test("catalog publisher workflow limits its signing secret to the main-branch build job", () => {
+  const workflow = readFileSync(".github/workflows/publish-catalog.yml", "utf8");
+  const deployJob = workflow.split("  deploy-pages:")[1];
+
+  assert.match(workflow, /if: github\.ref == 'refs\/heads\/main'/);
+  assert.match(workflow, /environment: catalog-publisher/);
+  assert.match(workflow, /CATALOG_SIGNING_PRIVATE_KEY: \$\{\{ secrets\.CATALOG_SIGNING_PRIVATE_KEY \}\}/);
+  assert.match(workflow, /pages: write/);
+  assert.match(workflow, /id-token: write/);
+  assert.ok(deployJob);
+  assert.doesNotMatch(deployJob, /CATALOG_SIGNING_PRIVATE_KEY|secrets\./);
+});
+
 test("popup exposes keyboard/status semantics, local assets, and readable contrast", () => {
   const html = readFileSync("dist/popup.html", "utf8");
   const css = readFileSync("dist/popup.css", "utf8");
@@ -39,6 +52,7 @@ test("popup exposes keyboard/status semantics, local assets, and readable contra
   assert.match(html, /id="scan-button"[^>]*disabled/);
   assert.match(html, /id="scan-status"[^>]*role="status"[^>]*aria-live="polite"/);
   assert.match(html, /Preparing the local scan control/);
+  assert.match(html, /signed catalog refresh contacts GitHub Pages at most daily and sends no page data/);
   assert.match(html, /id="results-panel"[^>]*aria-labelledby="results-heading"/);
   assert.doesNotMatch(html, /<(?:script|link)[^>]+https?:\/\//i);
   assert.doesNotMatch(css, /@import|https?:\/\//i);

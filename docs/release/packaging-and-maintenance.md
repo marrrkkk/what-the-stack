@@ -15,6 +15,7 @@ Chrome's [Manifest V3 guidance](../research/chrome-platform-constraints.md) gove
 - Manually test scan success, no matches, restricted pages, unavailable catalog, invalid catalog, and recovery with the last-known-good catalog.
 - Confirm Chrome Web Store listing, screenshots, permission rationale, privacy policy, and data-use declarations reflect actual behavior.
 - Version the extension and catalog independently; document compatibility and rollback procedure.
+- Before enabling updates in a release, verify the GitHub Pages site serves both fixed JSON endpoints over HTTPS, the Actions `catalog-publisher` environment secret is set, the pinned public key matches it, and a real Chrome update test succeeds. Until then, disclose that the extension relies on its packaged catalog.
 
 ## Catalog maintenance
 
@@ -22,6 +23,7 @@ Chrome's [Manifest V3 guidance](../research/chrome-platform-constraints.md) gove
 - Validate every release against catalog schema, size/rule bounds, supported operators, and adversarial inputs.
 - Stage updates, monitor validation failures and coverage regressions without collecting page evidence, and retain a rollback path.
 - Keep catalog updates data-only and compatible with the currently packaged matcher. A schema/operator change requires an extension release before catalog use.
+- Store the ECDSA P-256 private key only as the `CATALOG_SIGNING_PRIVATE_KEY` environment secret; keep it out of repository files/logs and limit its workflow exposure to catalog artifact creation. A bad authorized version is corrected by publishing a higher version, not by accepting a downgrade.
 - Document freshness and stale-catalog behavior; do not imply a refresh guarantees complete or current detections.
 
 ## Ongoing maintenance
@@ -34,4 +36,4 @@ Chrome's [Manifest V3 guidance](../research/chrome-platform-constraints.md) gove
 
 ## Release decisions still open
 
-Supported Chrome version, release cadence, catalog host and publisher, catalog signing/integrity mechanism, staged rollout/rollback procedure, privacy-policy owner, and operational incident response are implementation/release decisions. Define them before public distribution; do not treat the values in any example or benchmark as chosen targets.
+Supported Chrome version, release cadence, catalog content review/license ownership, privacy-policy owner, and operational incident response remain release decisions. The project has selected GitHub Pages and ECDSA P-256 signatures; successful deployment, key-matching verification, and rollback rehearsal remain pending. Define release ownership before public distribution; do not treat example metrics as chosen targets.

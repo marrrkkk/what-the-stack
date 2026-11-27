@@ -12,8 +12,33 @@ import {
 import packagedCatalog from "../catalog/baseline.json";
 import { validateCatalog } from "../catalog/schema";
 import { matchValidatedSignals } from "../matcher/matcher";
+import { getActiveCatalog, refreshCatalogIfDue } from "./catalog-updater";
 
 const packagedCatalogValidation = validateCatalog(packagedCatalog);
+if (!packagedCatalogValidation.valid) throw new Error("The packaged technology catalog is invalid.");
+const validatedPackagedCatalog = packagedCatalogValidation.catalog;
+const CATALOG_REFRESH_ALARM = "catalog-refresh";
+let catalogRefresh: Promise<unknown> | undefined;
+
+function refreshCatalogInBackground(): void {
+  if (catalogRefresh) return;
+  catalogRefresh = refreshCatalogIfDue(chrome.storage.local, validatedPackagedCatalog)
+    .catch(() => undefined)
+    .finally(() => {
+      catalogRefresh = undefined;
+    });
+}
+
+async function ensureCatalogRefreshAlarm(): Promise<void> {
+  try {
+    const alarm = await chrome.alarms.get(CATALOG_REFRESH_ALARM);
+    if (!alarm) {
+      await chrome.alarms.create(CATALOG_REFRESH_ALARM, { delayInMinutes: 1, periodInMinutes: 1440 });
+    }
+  } catch {
+    return;
+  }
+}
 
 function failure(requestId: string, error: ScanFailure): ScanResponse {
   return { type: SCAN_RESPONSE, requestId, ok: false, error };
@@ -53,11 +78,14 @@ async function handleScan(request: ScanRequest): Promise<ScanResponse> {
       return failure(request.requestId, "invalid-response");
     }
 
+    const activeCatalogValidation = validateCatalog(
+      await getActiveCatalog(chrome.storage.local, validatedPackagedCatalog)
+    );
     return {
       type: SCAN_RESPONSE,
       requestId: request.requestId,
       ok: true,
-      result: matchValidatedSignals(response.snapshot, packagedCatalogValidation)
+      result: matchValidatedSignals(response.snapshot, activeCatalogValidation)
     };
   } catch (error) {
     return failure(request.requestId, mapInjectionError(error));
@@ -72,4 +100,16 @@ chrome.runtime.onMessage.addListener((message: unknown, sender, sendResponse) =>
     sendResponse(failure(message.requestId, "injection-failed"));
   });
   return true;
+});
+
+chrome.runtime.onInstalled.addListener(() => {
+  void ensureCatalogRefreshAlarm();
+});
+
+chrome.runtime.onStartup.addListener(() => {
+  void ensureCatalogRefreshAlarm();
+});
+
+chrome.alarms.onAlarm.addListener((alarm) => {
+  if (alarm.name === CATALOG_REFRESH_ALARM) refreshCatalogInBackground();
 });

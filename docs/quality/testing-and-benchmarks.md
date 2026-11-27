@@ -8,7 +8,7 @@ Test that the extension is explainable, conservative, stable, local, and respons
 
 1. **Schema and unit tests:** signal normalization, allowed fingerprint operators, version parsing, relation handling, deduplication, confidence decisions, and catalog validation.
 2. **Labeled fixtures:** deterministic HTML/signal fixtures for positive, negative, ambiguous, conflicting, inferred, and version-specific cases. Store expected evidence and result status, not just technology names.
-3. **Component tests:** popup states and message boundaries; service-worker coordination; restricted-page/injection failures; update lifecycle and last-known-good behavior.
+3. **Component tests:** popup states and message boundaries; service-worker coordination; restricted-page/injection failures; update lifecycle, signature verification, persisted 24-hour throttling, and last-known-good behavior.
 4. **Extension integration tests:** user-triggered scan on controlled local pages, active-tab behavior, manifest permissions, and behavior after worker restart.
 5. **Privacy regression tests:** prove scan evidence is not sent; catalog requests contain no page URL/signals/results; no unapproved telemetry or persistence is introduced.
 6. **Release checks:** package inspection, manifest validation, Chrome Web Store privacy/listing consistency, and a manual smoke test in supported Chrome versions.
@@ -45,6 +45,7 @@ Set numeric pass thresholds only after a baseline is measured and stakeholders a
 - Unsupported pages and failed injection show a clear, distinct UI state.
 - Repeated scans are deterministic and respect collection/catalog work bounds.
 - Automated network assertions find no page URL or evidence in scan or catalog-update requests.
+- Catalog-update tests cover the pinned key format, detached signature/tamper cases, downgrade rejection, size/time bounds, publisher output, and absence of signing secrets from the deployment job.
 
 ## Benchmark governance
 

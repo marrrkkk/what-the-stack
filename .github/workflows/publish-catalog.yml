@@ -1,0 +1,56 @@
+name: Publish signed catalog
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - src/catalog/baseline.json
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: catalog-pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-catalog:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: catalog-publisher
+    permissions:
+      contents: read
+    steps:
+      - name: Check out catalog source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Validate project and catalog
+        run: npm run check
+      - name: Create signed Pages artifact
+        run: npm run catalog:publish -- "$RUNNER_TEMP/catalog-site"
+        env:
+          CATALOG_SIGNING_PRIVATE_KEY: ${{ secrets.CATALOG_SIGNING_PRIVATE_KEY }}
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/catalog-site
+
+  deploy-pages:
+    needs: build-catalog
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy signed catalog
+        id: deployment
+        uses: actions/deploy-pages@v4

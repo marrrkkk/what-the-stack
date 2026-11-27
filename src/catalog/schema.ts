@@ -212,7 +212,8 @@ export function validateCatalog(value: unknown): CatalogValidation {
   if (!isRecord(value) || !hasExactKeys(value, ["schemaVersion", "catalogVersion", "publishedAt", "technologies"])) {
     return { valid: false, reason: "invalid-catalog-shape" };
   }
-  if (value.schemaVersion !== 1 || typeof value.catalogVersion !== "string" || !/^\d+\.\d+\.\d+$/.test(value.catalogVersion)) {
+  if (value.schemaVersion !== 1 || typeof value.catalogVersion !== "string"
+    || !/^(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})$/.test(value.catalogVersion)) {
     return { valid: false, reason: "unsupported-catalog-version" };
   }
   if (!isDate(value.publishedAt)) return { valid: false, reason: "invalid-publication-date" };

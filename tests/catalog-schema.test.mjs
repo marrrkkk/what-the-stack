@@ -93,6 +93,10 @@ test("rejects oversized fields and catalogs beyond fixed bounds", () => {
   invalidVersion.catalogVersion = "current";
   assert.equal(validateCatalog(invalidVersion).valid, false);
 
+  const ambiguousVersion = structuredClone(baseline);
+  ambiguousVersion.catalogVersion = "00.1.0";
+  assert.equal(validateCatalog(ambiguousVersion).valid, false);
+
   const invalidPublishedAt = structuredClone(baseline);
   invalidPublishedAt.publishedAt = "yesterday";
   assert.equal(validateCatalog(invalidPublishedAt).valid, false);

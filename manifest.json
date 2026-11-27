@@ -3,7 +3,8 @@
   "name": "Signal / Stack",
   "version": "0.1.0",
   "description": "Inspect browser-visible technology clues on the active tab, on demand.",
-  "permissions": ["activeTab", "scripting"],
+  "permissions": ["activeTab", "scripting", "storage", "alarms"],
+  "host_permissions": ["https://marrrkkk.github.io/what-the-stack/*"],
   "background": {
     "service_worker": "service-worker.js",
     "type": "module"

@@ -1,6 +1,6 @@
 # Technology profiler documentation
 
-This documentation pack defines a future Chrome technology-profiler extension for web developers. It prioritizes explainable detections, fewer false positives, fast local analysis, and broad but maintainable coverage. The extension is not implemented by these documents.
+This documentation pack describes the implemented Chrome technology-profiler and the remaining work through release. It prioritizes explainable detections, fewer false positives, fast local analysis, and broad but maintainable coverage. See the [work tracker](WORK_TRACKER.md) for verified phase status and deployment blockers.
 
 ## Start here
 

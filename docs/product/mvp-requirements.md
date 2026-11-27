@@ -48,5 +48,6 @@ Use labeled, deterministic fixtures to measure false-positive behavior, coverage
 ## Assumptions and future decisions
 
 - **Assumption:** the first usable version is Chrome-only and the audience is web developers.
-- **Decision for later design:** catalog hosting, signature licensing/provenance, catalog version cadence, result-retention policy, and any minimum Chrome version.
+- **Selected for Phase 5:** the public project repository's GitHub Pages site is the fixed catalog origin; updates use a pinned ECDSA P-256 public key and a private key held only in the GitHub Actions `catalog-publisher` environment secret. End-to-end publication still needs a successful Pages deployment and Chrome check.
+- **Decision for release:** fingerprint review/license provenance, result-retention policy, minimum Chrome version, and operational incident/rollback ownership.
 - **Future verification:** privacy disclosures, Chrome Web Store requirements, and measured fixture/latency thresholds before release.

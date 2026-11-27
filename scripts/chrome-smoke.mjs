@@ -138,15 +138,22 @@ async function main() {
     stage = "create and activate local fixture tab";
     const address = server.address();
     if (!address || typeof address === "string") throw new Error("The local fixture server did not start.");
-    const fixturePage = await send("Target.createTarget", { url: `http://127.0.0.1:${address.port}/` });
+    const fixtureUrl = `http://127.0.0.1:${address.port}/`;
+    const fixturePage = await send("Target.createTarget", { url: fixtureUrl });
     await send("Target.activateTarget", { targetId: fixturePage.targetId });
-    const tabs = await send("Target.getTargets", { filter: [{ type: "tab", exclude: false }] });
-    const tabTargets = tabs.targetInfos?.filter((target) => target.type === "tab") ?? [];
-    const activeTab = tabTargets.find((target) => target.embedderData?.tabActive === true)
-      ?? tabTargets.at(-1);
-    if (!activeTab) throw new Error("Chrome did not expose a tab target for the fixture page.");
-    console.log(`Chrome fixture tab target: ${activeTab.targetId}`);
-    await send("Extensions.triggerAction", { id: extensionId, targetId: activeTab.targetId });
+    let fixtureTab;
+    let tabTargets = [];
+    for (let attempt = 0; attempt < 30 && !fixtureTab; attempt += 1) {
+      const tabs = await send("Target.getTargets", { filter: [{ type: "tab", exclude: false }] });
+      tabTargets = tabs.targetInfos?.filter((target) => target.type === "tab") ?? [];
+      fixtureTab = tabTargets.find((target) => target.url === fixtureUrl);
+      if (!fixtureTab) await delay(100);
+    }
+    if (!fixtureTab) {
+      throw new Error(`Chrome did not expose the fixture URL as a tab target: ${JSON.stringify(tabTargets.map(({ targetId, url }) => ({ targetId, url })))}`);
+    }
+    console.log(`Chrome fixture tab target: ${fixtureTab.targetId}`);
+    await send("Extensions.triggerAction", { id: extensionId, targetId: fixtureTab.targetId });
 
     stage = "open scan popup";
     let popupTarget;

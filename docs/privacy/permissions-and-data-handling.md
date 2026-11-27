@@ -2,7 +2,7 @@
 
 ## Privacy commitment
 
-The MVP scans one active tab only after the user initiates it. Page evidence and matching stay on the device. The extension does not upload the site URL, page content, collected signals, evidence, or detections. If catalog refresh is implemented, its request retrieves data independently of the page and transmits no page-derived information.
+The extension scans one active tab only after the user initiates it. Page evidence and matching stay on the device. The extension does not upload the site URL, page content, collected signals, evidence, or detections. Its optional signed catalog refresh contacts the project's GitHub Pages site no more than once per 24 hours and transmits no page-derived information; GitHub may observe ordinary connection metadata. Live publication remains unverified until Pages is enabled and a deployment succeeds.
 
 ## Permission design
 
@@ -10,8 +10,9 @@ The MVP scans one active tab only after the user initiates it. Page evidence and
 | --- | --- | --- | --- |
 | User-triggered page scan | `activeTab` | Temporary access to the active tab after an explicit extension action. | No standing access to all sites; restricted browser pages remain unsupported. |
 | Packaged script injection | `scripting` | Execute the packaged collector for the scan the user requested. | No main-world injection or automatic scripts across page visits. |
-| Local catalog/settings persistence | `storage` | Persist the validated catalog and minimal preferences. | Do not store raw page evidence or page history by default. |
-| Optional catalog refresh | Host permission scoped to the fixed catalog origin, only if required by the chosen fetch implementation. | Fetch versioned catalog data. | Never use catalog permission as page access; never request broad host patterns. |
+| Signed catalog and refresh cadence | `storage` | Persist the signed catalog and last-attempt time so it can be verified and throttled across service-worker restarts. | Do not store raw page evidence or page history. |
+| Periodic catalog refresh | `alarms` | Schedule independent update checks; a stored 24-hour cooldown caps attempts across install/startup/alarm triggers. | Never use alarms for page scans or monitoring. |
+| Catalog refresh network | `https://marrrkkk.github.io/what-the-stack/*` host permission | Fetch only the fixed catalog and signature JSON documents. | Never use catalog permission as page access; never request broad host patterns. |
 
 Re-evaluate every permission before release and remove anything not used. Do not request `history`, `cookies`, broad host access, or `webRequest` for the MVP. These are product decisions aligned with Chrome's [permission guidance](https://developer.chrome.com/docs/extensions/develop/concepts/declare-permissions), not a claim that Chrome mandates this exact manifest.
 
@@ -21,9 +22,9 @@ Re-evaluate every permission before release and remove anything not used. Do not
 | --- | --- | --- | --- |
 | Bounded page signals | Match technologies for the requested scan. | In memory for the active scan; discard afterward. | No. |
 | Evidence and results | Explain the current scan. | Popup/runtime memory; no history by default. | No. |
-| Catalog and revision metadata | Run local matching and retain a working catalog. | Extension storage; replaced only by a validated update. | Catalog revision may be requested; page data is not included. |
+| Signed catalog and refresh timestamp | Run local matching and throttle update requests. | `chrome.storage.local`; only a verified newer catalog can replace the prior one. | Catalog requests go to GitHub Pages; no page-derived data is included. |
 | User preferences | User-selected display behavior, if added. | Minimal extension storage. | No. |
-| Catalog request network metadata | Deliver an optional catalog update. | Ordinary network infrastructure may observe request/connection metadata according to its operations. | Yes, to the catalog host as part of the network request; never page-derived evidence. |
+| Catalog request network metadata | Deliver an optional catalog update. | GitHub Pages may observe ordinary request/connection metadata according to its operations. | Yes, to GitHub as part of the request; never page-derived evidence. |
 
 If product behavior or retention changes, revise this inventory, user disclosures, and the Chrome Web Store privacy fields before release.
 
@@ -38,11 +39,11 @@ If product behavior or retention changes, revise this inventory, user disclosure
 
 ## Threat and trust boundaries
 
-The active page is untrusted. It may contain deceptive markers or malicious strings; the collector treats it as data and bounds all inputs. The catalog is also untrusted until validated and cannot supply executable logic. The extension service worker is ephemeral, so its transient page data should not be treated as durable storage. The optional catalog host is a third party that receives update traffic and must be accurately named in disclosures if it handles user data or request logs.
+The active page is untrusted. It may contain deceptive markers or malicious strings; the collector treats it as data and bounds all inputs. The catalog is untrusted until the schema and pinned-key signature are verified and cannot supply executable logic. The extension service worker is ephemeral, so its transient page data should not be treated as durable storage. GitHub Pages receives update traffic and should be named in disclosures, including the possibility of ordinary request metadata/logging.
 
 ## User and store disclosures
 
-Explain before or alongside scan controls that the extension inspects the active page on request and performs detection locally. If remote catalog updates are enabled, explain what contacts the catalog host, what information is and is not included, and any relevant retention or logging practices. Align the Chrome Web Store privacy declaration, listing, permission descriptions, and privacy policy with actual behavior; official references include [Chrome Web Store privacy fields](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy) and [program policies](https://developer.chrome.com/docs/webstore/program-policies/policies).
+Explain before or alongside scan controls that the extension inspects the active page on request and performs detection locally. Disclose that the signed catalog refresh contacts GitHub Pages at most daily and includes no page URL or evidence, while normal connection metadata may be visible to GitHub. Align the Chrome Web Store privacy declaration, listing, permission descriptions, and privacy policy with actual behavior; official references include [Chrome Web Store privacy fields](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy) and [program policies](https://developer.chrome.com/docs/webstore/program-policies/policies).
 
 ## Verification
 
